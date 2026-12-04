@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Result | PlantCare AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background:
+                linear-gradient(
+                    135deg,
+                    #f2faf4 0%,
+                    #ffffff 45%,
+                    #eef8f0 100%
+                );
+        }
+
+        .result-section {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-header h1 {
+            color: #153d2a;
+            font-size: 36px;
+            margin: 8px 0;
+        }
+
+        .result-header p {
+            color: #657369;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #dce9df;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow:
+                0 20px 50px rgba(21, 61, 42, 0.10);
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .image-panel {
+            position: relative;
+        }
+
+        .result-image {
+            width: 100%;
+            max-height: 430px;
+            object-fit: contain;
+            border-radius: 18px;
+            background: #f2f7f3;
+            border: 1px solid #dce9df;
+            display: block;
+        }
+
+        .image-caption {
+            margin-top: 10px;
+            text-align: center;
+            color: #748178;
+            font-size: 13px;
+        }
+
+        .result-label {
+            color: #247447;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .result-title {
+            color: #153d2a;
+            font-size: 30px;
+            margin: 5px 0 20px;
+            overflow-wrap: anywhere;
+            line-height: 1.2;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 30px;
+            background: #e7f6eb;
+            color: #247447;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .uncertain-badge {
+            background: #fff3df;
+            color: #9a6216;
+        }
+
+        .score-card {
+            background: #f6faf7;
+            border: 1px solid #e1ece4;
+            border-radius: 16px;
+            padding: 18px;
+            margin-top: 15px;
+        }
+
+        .score-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .score-header strong {
+            color: #153d2a;
+            font-size: 22px;
+        }
+
+        .confidence-track {
+            width: 100%;
+            height: 12px;
+            background: #e1eae3;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0 8px;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background:
+                linear-gradient(
+                    90deg,
+                    #65ad77,
+                    #247447
+                );
+            border-radius: 20px;
+            transition: width 0.8s ease;
+        }
+
+        .score-note {
+            color: #758078;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .feature-box {
+            border-radius: 16px;
+            padding: 17px;
+            background: #f8fbf9;
+            border: 1px solid #e1ece4;
+        }
+
+        .feature-box .feature-icon {
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .feature-box h3 {
+            margin: 0 0 5px;
+            color: #153d2a;
+            font-size: 15px;
+        }
+
+        .feature-box p {
+            margin: 0;
+            color: #68766d;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .severity-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 18px;
+            background: #fffaf1;
+            border: 1px solid #f1dfb8;
+        }
+
+        .severity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .severity-header h3 {
+            margin: 0;
+            color: #5f461b;
+        }
+
+        .severity-value {
+            font-weight: bold;
+            font-size: 18px;
+            color: #8b5e13;
+        }
+
+        .severity-track {
+            width: 100%;
+            height: 12px;
+            background: #eee4cf;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 14px 0 8px;
+        }
+
+        .severity-fill {
+            height: 100%;
+            background:
+                linear-gradient(
+                    90deg,
+                    #7fbd79,
+                    #e3a43a,
+                    #c94b3d
+                );
+            border-radius: 20px;
+        }
+
+        .severity-description {
+            margin: 8px 0 0;
+            color: #746346;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .info-block {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e5ece7;
+        }
+
+        .info-block h3 {
+            color: #153d2a;
+            margin: 0 0 9px;
+            font-size: 18px;
+        }
+
+        .info-block p {
+            color: #657369;
+            line-height: 1.65;
+            white-space: pre-line;
+            margin: 0;
+        }
+
+        .prediction-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .prediction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            background: #f7faf8;
+            border: 1px solid #e2ebe4;
+            border-radius: 12px;
+        }
+
+        .prediction-name {
+            color: #30483a;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .prediction-score {
+            color: #247447;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .next-steps {
+            background: linear-gradient(
+                135deg,
+                #eef9f1,
+                #f8fcf9
+            );
+            border: 1px solid #d8ebdd;
+            border-radius: 18px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .next-steps h3 {
+            margin-top: 0;
+            color: #153d2a;
+        }
+
+        .next-steps ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .next-steps li {
+            margin-bottom: 8px;
+            color: #5f6e65;
+            line-height: 1.5;
+        }
+
+        .result-actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .secondary-action {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #247447;
+            background: white;
+            border: 1px solid #cfe0d4;
+            font-weight: 600;
+        }
+
+        .error-message {
+            padding: 25px;
+            border-radius: 18px;
+            background: #fff3e8;
+            color: #8b4a13;
+            text-align: center;
+            border: 1px solid #f0d5bc;
+            overflow-wrap: anywhere;
+        }
+
+        .error-message h2 {
+            margin-top: 0;
+        }
+
+        .disclaimer {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #f5f7f6;
+            color: #737c76;
+            font-size: 12px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        @media (max-width: 750px) {
+
+            .result-section {
+                margin: 20px auto;
+                padding: 12px;
+            }
+
+            .result-header h1 {
+                font-size: 28px;
+            }
+
+            .result-card {
+                padding: 18px;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-title {
+                font-size: 25px;
+            }
+
+            .secondary-action {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+            .severity-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="/" class="logo">
+        🌿 PlantCare AI
+    </a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#detect">Detect Disease</a>
+        <a href="/history">History</a>
+    </nav>
+
+</header>
+
+
+<main class="result-section">
+
+
+    <div class="result-header">
+
+        <p class="tagline">
+            PLANT HEALTH REPORT
+        </p>
+
+        <h1>
+            Analysis Result
+        </h1>
+
+        <p>
+            Your plant image has been analyzed by PlantCare AI.
+        </p>
+
+    </div>
+
+
+    {% if status == "unavailable" or not model_ready %}
+
+
+        <div class="error-message">
+
+            <h2>
+                ⚠️ AI Model Unavailable
+            </h2>
+
+            <p>
+                {{ model_error or
+                "The model could not be loaded. Check the model file and terminal errors." }}
+            </p>
+
+            <p>
+                Please fix the model setup and try again.
+            </p>
+
+        </div>
+
+
+    {% elif disease %}
+
+
+        <section class="result-card">
+
+
+            <div class="result-grid">
+
+
+                <!-- IMAGE -->
+
+                <div class="image-panel">
+
+                    {% if image_url %}
+
+                        <img
+                            class="result-image"
+                            src="{{ image_url }}"
+                            alt="Uploaded plant leaf"
+                        >
+
+                        {% if original_name %}
+
+                            <p class="image-caption">
+                                📷 {{ original_name }}
+                            </p>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <p>
+                            Image preview unavailable.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- MAIN RESULT -->
+
+                <div>
+
+
+                    <p class="result-label">
+                        PREDICTED DISEASE
+                    </p>
+
+
+                    <h2 class="result-title">
+
+                        {{ disease.replace("_", " ").replace("__", " ") }}
+
+                    </h2>
+
+
+                    {% if status == "uncertain" %}
+
+                        <span class="status-badge uncertain-badge">
+                            ⚠️ Low Confidence Prediction
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-badge">
+                            ✓ AI Prediction Available
+                        </span>
+
+                    {% endif %}
+
+
+                    <!-- CONFIDENCE -->
+
+                    {% if confidence is not none %}
+
+                        <div class="score-card">
+
+                            <div class="score-header">
+
+                                <span>
+                                    🎯 Model Confidence
+                                </span>
+
+                                <strong>
+                                    {{ "%.2f"|format(confidence) }}%
+                                </strong>
+
+                            </div>
+
+
+                            <div class="confidence-track">
+
+                                <div
+                                    class="confidence-fill"
+                                    style="width: {{ [0, [confidence, 100]|min]|max }}%;">
+                                </div>
+
+                            </div>
+
+
+                            <p class="score-note">
+
+                                This percentage represents how strongly
+                                the trained model favors this class.
+                                It should not be interpreted as a
+                                confirmed medical or agricultural diagnosis.
+
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- DISEASE TYPE + SEVERITY -->
+
+                    <div class="feature-grid">
+
+
+                        <div class="feature-box">
+
+                            <div class="feature-icon">
+                                🦠
+                            </div>
+
+                            <h3>
+                                Disease Type
+                            </h3>
+
+                            <p>
+
+                                {% if disease_type %}
+
+                                    {{ disease_type }}
+
+                                {% else %}
+
+                                    Plant disease / condition
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="feature-box">
+
+                            <div class="feature-icon">
+                                🌿
+                            </div>
+
+                            <h3>
+                                Plant Condition
+                            </h3>
+
+                            <p>
+
+                                {% if "healthy" in disease.lower() %}
+
+                                    Healthy
+
+                                {% elif status == "uncertain" %}
+
+                                    Needs verification
+
+                                {% else %}
+
+                                    Possible disease detected
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- SEVERITY -->
+
+                    <div class="severity-box">
+
+                        <div class="severity-header">
+
+                            <h3>
+                                ⚠️ Estimated Severity
+                            </h3>
+
+                            <span class="severity-value">
+
+                                {% if severity %}
+
+                                    {{ severity }}
+
+                                {% else %}
+
+                                    Moderate
+
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+
+                        {% set severity_text = severity|lower if severity else "moderate" %}
+
+
+                        {% if "low" in severity_text or "mild" in severity_text %}
+
+                            {% set severity_width = 30 %}
+
+                        {% elif "high" in severity_text or "severe" in severity_text %}
+
+                            {% set severity_width = 85 %}
+
+                        {% elif "critical" in severity_text %}
+
+                            {% set severity_width = 100 %}
+
+                        {% else %}
+
+                            {% set severity_width = 60 %}
+
+                        {% endif %}
+
+
+                        <div class="severity-track">
+
+                            <div
+                                class="severity-fill"
+                                style="width: {{ severity_width }}%;">
+                            </div>
+
+                        </div>
+
+
+                        <p class="severity-description">
+
+                            {% if "low" in severity_text or "mild" in severity_text %}
+
+                                The predicted condition appears
+                                relatively mild. Continue monitoring
+                                the plant and check for changes.
+
+                            {% elif "high" in severity_text or "severe" in severity_text %}
+
+                                The predicted condition may be
+                                significant. Inspect the plant carefully
+                                and consider obtaining expert guidance.
+
+                            {% elif "critical" in severity_text %}
+
+                                The predicted condition may be serious.
+                                Separate affected plants where practical
+                                and seek appropriate agricultural advice.
+
+                            {% else %}
+
+                                The predicted condition may have a
+                                moderate level of concern. Monitor the
+                                plant closely and verify the diagnosis.
+
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- LOW CONFIDENCE -->
+
+                    {% if status == "uncertain" %}
+
+                        <div class="info-block">
+
+                            <h3>
+                                🔎 Low-Confidence Result
+                            </h3>
+
+                            <p>
+
+                                The model is not sufficiently confident
+                                in this prediction. Try another photo
+                                with good lighting, a clear view of the
+                                leaf, and minimal background clutter.
+
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- TOP PREDICTIONS -->
+
+                    {% if top_predictions %}
+
+                        <div class="info-block">
+
+                            <h3>
+                                📊 Other Possible Classes
+                            </h3>
+
+
+                            <ul class="prediction-list">
+
+                                {% for item in top_predictions %}
+
+                                    <li class="prediction-item">
+
+                                        <span class="prediction-name">
+
+                                            {{ item.label.replace("_", " ").replace("__", " ") }}
+
+                                        </span>
+
+                                        <span class="prediction-score">
+
+                                            {{ "%.2f"|format(item.confidence) }}%
+
+                                        </span>
+
+                                    </li>
+
+                                {% endfor %}
+
+                            </ul>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- DESCRIPTION -->
+
+                    {% if info and info.description %}
+
+                        <div class="info-block">
+
+                            <h3>
+                                🌱 About This Result
+                            </h3>
+
+                            <p>
+                                {{ info.description }}
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- SYMPTOMS -->
+
+                    {% if info and info.symptoms %}
+
+                        <div class="info-block">
+
+                            <h3>
+                                🔎 Common Symptoms
+                            </h3>
+
+                            <p>
+                                {{ info.symptoms }}
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- TREATMENT -->
+
+                    {% if info and info.treatment %}
+
+                        <div class="info-block">
+
+                            <h3>
+                                💧 Suggested Care
+                            </h3>
+
+                            <p>
+                                {{ info.treatment }}
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- NEXT STEPS -->
+
+                    <div class="next-steps">
+
+                        <h3>
+                            🌿 Recommended Next Steps
+                        </h3>
+
+                        <ul>
+
+                            <li>
+                                Compare the prediction with visible
+                                symptoms on the actual plant.
+                            </li>
+
+                            <li>
+                                Keep affected leaves under observation.
+                            </li>
+
+                            <li>
+                                Avoid unnecessary treatment based only
+                                on the AI prediction.
+                            </li>
+
+                            <li>
+                                Maintain suitable watering, lighting,
+                                nutrition, and ventilation.
+                            </li>
+
+                            <li>
+                                If the condition is spreading rapidly,
+                                consult a local agricultural expert.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- DISCLAIMER -->
+
+            <div class="disclaimer">
+
+                🌿 <strong>PlantCare AI Notice:</strong>
+                The disease type and severity shown here are
+                AI-generated estimates based on the uploaded image.
+                They are not a guaranteed diagnosis. Image quality,
+                lighting, leaf position, and model training data can
+                affect the result.
+
+            </div>
+
+
+        </section>
+
+
+    {% else %}
+
+
+        <div class="error-message">
+
+            <h2>
+                ❌ No Prediction Available
+            </h2>
+
+            <p>
+                The app received no predicted class.
+            </p>
+
+            <p>
+                Check the VS Code terminal for the prediction error.
+            </p>
+
+            {% if model_error %}
+
+                <p>
+                    {{ model_error }}
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+    {% endif %}
+
+
+    <div class="result-actions">
+
+        <a href="/" class="primary-btn">
+            ← Analyze Another Leaf
+        </a>
+
+        <a href="/history" class="secondary-action">
+            📋 View History
+        </a>
+
+    </div>
+
+
+</main>
+
+
+<footer>
+
+    <p>
+        🌿 PlantCare AI
+    </p>
+
+    <small>
+        Predictions are estimates and should be verified when necessary.
+    </small>
+
+</footer>
+
+
+</body>
+
+</html>

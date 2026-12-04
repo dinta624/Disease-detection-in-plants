@@ -1,0 +1,476 @@
+/* =========================================
+   PLANTCARE AI - GLOBAL DESIGN
+========================================= */
+
+:root {
+    --primary: #176b3a;
+    --primary-dark: #104c2b;
+    --primary-light: #dff3e3;
+    --background: #f2f8ef;
+    --text: #20382a;
+    --muted: #6c7d70;
+    --white: #ffffff;
+    --border: #dce9dd;
+    --shadow: 0 12px 35px rgba(28, 74, 43, 0.10);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(158, 218, 156, 0.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            rgba(190, 231, 179, 0.35),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #f5faf1,
+            #e8f4e5,
+            #f7fbf5
+        );
+
+    background-attachment: fixed;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navbar,
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 18px 7%;
+
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.logo,
+.navbar h2,
+.site-header h2 {
+    color: var(--primary);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.navbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.navbar nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.navbar nav a:hover {
+    color: var(--primary);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.container,
+.result-section {
+    width: min(1100px, 92%);
+    margin: 40px auto;
+}
+
+.hero {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15;
+    color: var(--primary-dark);
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 15px auto;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.tagline,
+.result-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.card,
+.result-card,
+.upload-card,
+.feature-card {
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(28, 74, 43, 0.15);
+}
+
+.card h2,
+.result-card h2 {
+    color: var(--primary-dark);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button,
+.primary-btn,
+.result-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 14px 22px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #23834b,
+        #176b3a
+    );
+
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+button:hover,
+.primary-btn:hover,
+.result-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(23, 107, 58, 0.22);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/* =========================================
+   IMAGE UPLOAD
+========================================= */
+
+input[type="file"] {
+    display: block;
+    width: 100%;
+    margin: 20px 0;
+    padding: 15px;
+
+    background: #f6faf5;
+    border: 2px dashed #a9c9ad;
+    border-radius: 12px;
+
+    cursor: pointer;
+}
+
+input[type="file"]:hover {
+    border-color: var(--primary);
+}
+
+.image-preview {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    max-height: 350px;
+
+    object-fit: contain;
+
+    margin: 20px auto;
+
+    background: #f0f7ee;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+}
+
+/* =========================================
+   RESULT IMAGE
+========================================= */
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.result-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    background: #f0f7ee;
+    border-radius: 18px;
+}
+
+.result-title,
+.prediction-name {
+    color: var(--primary);
+    font-size: clamp(23px, 3vw, 32px);
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CONFIDENCE BAR
+========================================= */
+
+.confidence-track {
+    width: 100%;
+    height: 14px;
+    overflow: hidden;
+
+    margin: 15px 0;
+
+    background: #e1ece1;
+    border-radius: 20px;
+}
+
+.confidence-fill {
+    height: 100%;
+    width: 0;
+
+    background: linear-gradient(
+        90deg,
+        #92d59a,
+        #176b3a
+    );
+
+    border-radius: 20px;
+    transition: width 1s ease;
+}
+
+/* =========================================
+   INFORMATION SECTIONS
+========================================= */
+
+.info-block {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.info-block h3 {
+    color: var(--primary-dark);
+}
+
+.info-block p {
+    color: var(--muted);
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.warning,
+.error-message {
+    padding: 16px;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+.warning {
+    color: #745116;
+    background: #fff6df;
+    border: 1px solid #f1e2b7;
+}
+
+.error-message {
+    color: #8b341e;
+    background: #fff0eb;
+    border: 1px solid #f2d1c7;
+}
+
+/* =========================================
+   TOP PREDICTIONS
+========================================= */
+
+.prediction-item {
+    margin: 15px 0;
+    padding: 15px;
+    background: #f4f9f2;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.prediction-item strong {
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   LOADING ANIMATION
+========================================= */
+
+.loading-panel {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    text-align: center;
+    background: #e7f4e5;
+    border-radius: 16px;
+}
+
+.loading-panel.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+}
+
+.spinner {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 15px;
+
+    border: 4px solid #c4dfc5;
+    border-top-color: var(--primary);
+
+    border-radius: 50%;
+
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   FEATURE GRID
+========================================= */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 35px 0;
+}
+
+.feature-card {
+    text-align: center;
+}
+
+.feature-card .icon {
+    font-size: 35px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    margin-top: 60px;
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.7);
+    border-top: 1px solid var(--border);
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 700px) {
+    .navbar,
+    .site-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .result-grid,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container,
+    .result-section {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .card,
+    .result-card,
+    .upload-card {
+        padding: 20px;
+    }
+
+    .hero {
+        padding: 25px 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

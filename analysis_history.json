@@ -1,0 +1,122 @@
+[
+  {
+    "id": "2343e44c737943dd812252c1fa930060",
+    "timestamp": "2026-10-16T11:27:00",
+    "filename": "tomato_late_blight.jpg",
+    "prediction": "Tomato__Late_blight",
+    "confidence": 76.76,
+    "status": "prediction"
+  },
+  {
+    "id": "d8d67b5268b54364a2ede1a41fdb3948",
+    "timestamp": "2026-10-16T11:23:06",
+    "filename": "camera_capture",
+    "prediction": "Tomato__Late_blight",
+    "confidence": 65.03,
+    "status": "prediction"
+  },
+  {
+    "id": "f624422660364551823ec2bf8b257f5f",
+    "timestamp": "2026-10-16T11:19:25",
+    "filename": "tomato-early-blight1x2400.jpg",
+    "prediction": "Tomato__Early_blight",
+    "confidence": 89.84,
+    "status": "prediction"
+  },
+  {
+    "id": "4093801c0ea14e8f8d8a3b43c6754f00",
+    "timestamp": "2026-10-15T22:35:28",
+    "filename": "tomato_late_blight.jpg",
+    "prediction": "Tomato__Late_blight",
+    "confidence": 76.76,
+    "status": "prediction"
+  },
+  {
+    "id": "192cc924e13a4ea2b4337a5ff64fea02",
+    "timestamp": "2026-10-15T22:33:24",
+    "filename": "tomato_late_blight.jpg",
+    "prediction": "Tomato__Late_blight",
+    "confidence": 76.76,
+    "status": "prediction"
+  },
+  {
+    "id": "1c5b767e954847dab43398580fade8d6",
+    "timestamp": "2026-10-15T22:32:48",
+    "filename": "tomato-early-blight1x2400.jpg",
+    "prediction": "Tomato__Early_blight",
+    "confidence": 89.84,
+    "status": "prediction"
+  },
+  {
+    "id": "299814e37a924f9f8abebbf56f3d0985",
+    "timestamp": "2026-10-15T10:04:55",
+    "filename": "tomato-early-blight1x2400.jpg",
+    "prediction": "Tomato__Early_blight",
+    "confidence": 89.84,
+    "status": "prediction"
+  },
+  {
+    "id": "e2096d6d8ff54256a3a79b654ca5e8f8",
+    "timestamp": "2026-10-15T10:04:27",
+    "filename": "tomato_late_blight.jpg",
+    "prediction": "Tomato__Late_blight",
+    "confidence": 76.76,
+    "status": "prediction"
+  },
+  {
+    "id": "b7589e9f0eed4bcc85281c173cfff2a4",
+    "timestamp": "2026-10-15T09:33:31",
+    "filename": "tomato-early-blight1x2400.jpg",
+    "prediction": "Tomato__Early_blight",
+    "confidence": 89.84,
+    "status": "prediction"
+  },
+  {
+    "id": "fa28388c3cd246b991fb01ce33f96cc8",
+    "timestamp": "2026-10-15T09:30:48",
+    "filename": "tomato-early-blight1x2400.jpg",
+    "prediction": "Tomato__Early_blight",
+    "confidence": 89.84,
+    "status": "prediction"
+  },
+  {
+    "id": "b6e57bca5f1147fdaab1023300ea6b19",
+    "timestamp": "2026-10-15T09:30:28",
+    "filename": "tomato_late_blight.jpg",
+    "prediction": "Tomato__Late_blight",
+    "confidence": 76.76,
+    "status": "prediction"
+  },
+  {
+    "id": "6c8b4e99b8144488bfacb59e822d9776",
+    "timestamp": "2026-10-15T08:26:18",
+    "filename": "tomato_late_blight.jpg",
+    "prediction": "Tomato__Late_blight",
+    "confidence": 78.87,
+    "status": "prediction"
+  },
+  {
+    "id": "7a8494f8ac584300beacb8931cc29708",
+    "timestamp": "2026-10-15T08:24:52",
+    "filename": "tomato_late_blight.jpg",
+    "prediction": "Tomato__Late_blight",
+    "confidence": 78.87,
+    "status": "prediction"
+  },
+  {
+    "id": "7644904e723547b9bb6d099629f1dc98",
+    "timestamp": "2026-10-15T07:24:27",
+    "filename": "tomato-early-blight1x2400.jpg",
+    "prediction": "Tomato__Early_blight",
+    "confidence": 88.37,
+    "status": "prediction"
+  },
+  {
+    "id": "d13dc59f5a254e0c8f7bf89d4c8cabe6",
+    "timestamp": "2026-10-15T07:23:54",
+    "filename": "tomato_late_blight.jpg",
+    "prediction": "Tomato__Late_blight",
+    "confidence": 78.87,
+    "status": "prediction"
+  }
+]
